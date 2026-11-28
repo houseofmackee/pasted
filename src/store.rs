@@ -433,7 +433,8 @@ impl Store {
     }
 
     fn migrate(&mut self) -> Result<()> {
-        let version: usize = self.conn.query_row("PRAGMA user_version", [], |r| r.get(0))?;
+        let version: i64 = self.conn.query_row("PRAGMA user_version", [], |r| r.get(0))?;
+        let version = usize::try_from(version).unwrap_or(0);
         if version > MIGRATIONS.len() {
             bail!("database was created by a newer version of Pasted (schema {version})");
         }
@@ -442,13 +443,13 @@ impl Store {
                 Migration::Sql(sql) => {
                     let tx = self.conn.transaction()?;
                     tx.execute_batch(sql).with_context(|| format!("migration {}", i + 1))?;
-                    tx.pragma_update(None, "user_version", i + 1)?;
+                    tx.pragma_update(None, "user_version", (i + 1) as i64)?;
                     tx.commit()?;
                 }
                 Migration::Rust(apply) => self
                     .batch(|s| {
                         apply(s)?;
-                        s.conn.pragma_update(None, "user_version", i + 1)?;
+                        s.conn.pragma_update(None, "user_version", (i + 1) as i64)?;
                         Ok(())
                     })
                     .with_context(|| format!("migration {}", i + 1))?,
@@ -1762,7 +1763,7 @@ pub mod tests {
         s.conn.execute("UPDATE items SET checksum = 'old', size_bytes = 99 WHERE id = ?1", [id]).unwrap();
         // Back to just before the UTF-16 migration (migration 5).
         let utf16 = MIGRATIONS.iter().position(|m| matches!(m, Migration::Rust(_))).unwrap();
-        s.conn.pragma_update(None, "user_version", utf16).unwrap();
+        s.conn.pragma_update(None, "user_version", utf16 as i64).unwrap();
         drop(s);
 
         let mut s = Store::open(&dir.path().join("t.db"), dir.path().join("blobs")).unwrap();
@@ -1814,7 +1815,7 @@ pub mod tests {
             .execute("UPDATE items SET kind = 'file', meta = '{\"files\":[\"/tmp/Shot 1.png\"]}' WHERE id = ?1", [shot])
             .unwrap();
         let before = MIGRATIONS.iter().rposition(|m| matches!(m, Migration::Rust(_))).unwrap();
-        s.conn.pragma_update(None, "user_version", before).unwrap();
+        s.conn.pragma_update(None, "user_version", before as i64).unwrap();
         drop(s);
 
         let s = Store::open(&dir.path().join("t.db"), dir.path().join("blobs")).unwrap();

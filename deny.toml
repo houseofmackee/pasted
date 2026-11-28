@@ -19,8 +19,13 @@ allow = [
 confidence-threshold = 0.9
 # Allowed ahead of time; not every allowed license is in use yet.
 unused-allowed-license = "allow"
-# Mozilla's CA certificates, bundled by ureq for HTTPS.
-exceptions = [{ crate = "webpki-roots", allow = ["CDLA-Permissive-2.0"] }]
+exceptions = [
+    # Mozilla's CA certificates, bundled by ureq for HTTPS.
+    { crate = "webpki-roots", allow = ["CDLA-Permissive-2.0"] },
+    # SQLCipher's bundled sources: SQLite is public domain ("blessing") and
+    # libtomcrypt is WTFPL, both without conditions.
+    { crate = "sqlcipher-src", allow = ["blessing", "WTFPL"] },
+]
 
 [bans]
 multiple-versions = "allow"
@@ -29,6 +34,12 @@ allow-wildcard-paths = true
 
 [advisories]
 yanked = "deny"
+ignore = [
+    # Unmaintained, but no known vulnerability. Pasted only uses it for local
+    # dates (snippet placeholders, statistics, search filters); replacing it
+    # with jiff is a separate change.
+    { id = "RUSTSEC-2026-0543", reason = "chrono is unmaintained; no vulnerability, to be replaced by jiff" },
+]
 
 [sources]
 unknown-registry = "deny"

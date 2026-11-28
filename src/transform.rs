@@ -258,10 +258,63 @@ fn sentence_case(text: &str) -> String {
 
 static URL_IN_TEXT: LazyLock<Regex> = LazyLock::new(|| Regex::new(r#"https?://[^\s<>"']+"#).unwrap());
 
+/// Amazon's stores (amazon.com, amazon.co.uk, smile.amazon.de, ...).
+fn is_amazon(host: &str) -> bool {
+    let labels: Vec<&str> = host.split('.').collect();
+    let Some(i) = labels.iter().position(|l| *l == "amazon") else { return false };
+    // Only a country or generic ending after "amazon": "com", "de", "co.uk", "com.au".
+    let suffix = &labels[i + 1..];
+    matches!(suffix.len(), 1 | 2) && suffix.iter().all(|l| (2..=3).contains(&l.len()))
+}
+
+/// Amazon's referral, affiliate and search tracking parameters. Search
+/// result pages are left alone (their parameters are the search).
+fn is_amazon_tracking_param(k: &str) -> bool {
+    k.starts_with("pf_rd_")
+        || k.starts_with("pd_rd_")
+        || matches!(
+            k,
+            "ref"
+                | "ref_"
+                | "_ref"
+                | "refrid"
+                | "tag"
+                | "linkcode"
+                | "linkid"
+                | "ascsubtag"
+                | "creative"
+                | "creativeasin"
+                | "camp"
+                | "qid"
+                | "sr"
+                | "srs"
+                | "crid"
+                | "sprefix"
+                | "keywords"
+                | "dib"
+                | "dib_tag"
+                | "_encoding"
+                | "content-id"
+                | "aaxitk"
+                | "hsa_cr_id"
+                | "sbo"
+                | "spia"
+                | "sp_csd"
+                | "dchild"
+                | "th"
+                | "social_share"
+                | "starsleft"
+                | "skiptwisterog"
+        )
+}
+
 /// Query parameters that only exist to track clicks.
-fn is_tracking_param(key: &str, host: &str) -> bool {
+fn is_tracking_param(key: &str, host: &str, path: &str) -> bool {
     let k = key.to_ascii_lowercase();
     if k.starts_with("utm_") || k.starts_with("pk_") || k.starts_with("hsa_") {
+        return true;
+    }
+    if is_amazon(host) && path.trim_end_matches('/') != "/s" && is_amazon_tracking_param(&k) {
         return true;
     }
     let host_specific = matches!(k.as_str(), "si" | "feature" | "pp")
@@ -301,21 +354,34 @@ fn is_tracking_param(key: &str, host: &str) -> bool {
 
 pub fn clean_url(raw: &str) -> String {
     let Ok(mut url) = Url::parse(raw) else { return raw.to_string() };
-    if url.query().is_none() {
-        return raw.to_string();
-    }
     let host = url.host_str().unwrap_or("").to_ascii_lowercase();
-    let kept: Vec<(String, String)> =
-        url.query_pairs().filter(|(k, _)| !is_tracking_param(k, &host)).map(|(k, v)| (k.into(), v.into())).collect();
-    if kept.len() == url.query_pairs().count() {
-        return raw.to_string();
+    let mut changed = false;
+    // Amazon also puts a referral tag in the path: /dp/B0123/ref=sr_1_1.
+    if is_amazon(&host) {
+        let segments: Vec<String> = url.path_segments().map(|s| s.map(str::to_string).collect()).unwrap_or_default();
+        let kept: Vec<&String> = segments.iter().filter(|s| !s.starts_with("ref=")).collect();
+        if kept.len() != segments.len() {
+            url.set_path(&kept.iter().map(|s| s.as_str()).collect::<Vec<_>>().join("/"));
+            changed = true;
+        }
     }
-    if kept.is_empty() {
-        url.set_query(None);
-    } else {
-        url.query_pairs_mut().clear().extend_pairs(kept);
+    if url.query().is_some() {
+        let path = url.path().to_string();
+        let kept: Vec<(String, String)> = url
+            .query_pairs()
+            .filter(|(k, _)| !is_tracking_param(k, &host, &path))
+            .map(|(k, v)| (k.into(), v.into()))
+            .collect();
+        if kept.len() != url.query_pairs().count() {
+            if kept.is_empty() {
+                url.set_query(None);
+            } else {
+                url.query_pairs_mut().clear().extend_pairs(kept);
+            }
+            changed = true;
+        }
     }
-    url.to_string()
+    if changed { url.to_string() } else { raw.to_string() }
 }
 
 /// Removes tracking parameters from every link in the text.
@@ -380,6 +446,34 @@ mod tests {
             clean_links("See https://a.com/x?gclid=1. And (https://b.com/?q=1&utm_term=2)."),
             "See https://a.com/x. And (https://b.com/?q=1)."
         );
+    }
+
+    #[test]
+    fn amazon_links() {
+        assert_eq!(
+            clean_url(
+                "https://www.amazon.com/Some-Product-Name/dp/B0C1234567/ref=sr_1_3?crid=2ABC&dib=eyJ2&dib_tag=se\
+                 &keywords=usb+c+hub&qid=1732800000&sprefix=usb%2Caps%2C180&sr=8-3&th=1&psc=1"
+            ),
+            "https://www.amazon.com/Some-Product-Name/dp/B0C1234567?psc=1"
+        );
+        assert_eq!(
+            clean_url("https://www.amazon.co.uk/dp/B0C1234567?tag=someone-21&linkCode=ll1&linkId=abc&ref_=as_li_ss_tl"),
+            "https://www.amazon.co.uk/dp/B0C1234567"
+        );
+        assert_eq!(
+            clean_url("https://www.amazon.de/gp/product/B0C1234567/?pf_rd_r=X&pd_rd_w=Y&smid=SELLER"),
+            "https://www.amazon.de/gp/product/B0C1234567/?smid=SELLER"
+        );
+        // Search pages keep their parameters; other sites keep "ref" and "tag".
+        let search = "https://www.amazon.com/s?k=usb+c+hub&crid=2ABC&sprefix=usb&ref=nb_sb_noss";
+        assert_eq!(clean_url(search), search);
+        assert_eq!(
+            clean_url("https://example.com/post?ref=home&tag=rust"),
+            "https://example.com/post?ref=home&tag=rust"
+        );
+        assert_eq!(clean_url("https://notamazon.com/x/ref=y"), "https://notamazon.com/x/ref=y");
+        assert!(is_amazon("smile.amazon.com") && is_amazon("amazon.com.au") && !is_amazon("amazon.example.org"));
     }
 
     #[test]

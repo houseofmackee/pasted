@@ -7,6 +7,18 @@ the update window and the GitHub release show.
 
 ## [Unreleased]
 
+### Added
+
+- Removing tracking parameters also cleans Amazon links: referral tags
+  (also the `/ref=...` part of the path), affiliate tags, and search
+  details on product pages. Amazon search result pages keep their
+  parameters.
+
+### Changed
+
+- Updated the bundled SQLite (with SQLCipher) and other libraries for
+  security fixes; existing history, encrypted or not, opens as before.
+
 ## [0.3.4] - 2026-11-01
 
 ### Fixed
