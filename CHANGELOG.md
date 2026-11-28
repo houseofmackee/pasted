@@ -7,6 +7,8 @@ the update window and the GitHub release show.
 
 ## [Unreleased]
 
+## [0.3.5] - 2026-11-28
+
 ### Added
 
 - Removing tracking parameters also cleans Amazon links: referral tags
@@ -125,7 +127,8 @@ text, Paste As cleanups, snippet placeholders, rules, a Paste Stack,
 statistics, export and backups, optional encryption at rest, a read-only
 MCP server for AI tools, VoiceOver support, and importing from Paste.
 
-[Unreleased]: https://github.com/houseofmackee/pasted/compare/v0.3.4...HEAD
+[Unreleased]: https://github.com/houseofmackee/pasted/compare/v0.3.5...HEAD
+[0.3.5]: https://github.com/houseofmackee/pasted/compare/v0.3.4...v0.3.5
 [0.3.4]: https://github.com/houseofmackee/pasted/compare/v0.3.3...v0.3.4
 [0.3.3]: https://github.com/houseofmackee/pasted/compare/v0.3.2...v0.3.3
 [0.3.2]: https://github.com/houseofmackee/pasted/compare/v0.3.1...v0.3.2
