@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pasted: a fast, private clipboard manager for macOS</title>
+  <meta name="description" content="Pasted is a free, open source clipboard manager for macOS: every copy on a visual shelf, instant search, pinboards, and everything stays on your Mac.">
+  <script src="theme.js"></script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+  <header>
+    <div class="bar">
+      <a class="brand" href="./"><img src="favicon.svg" alt=""><span>Pasted</span></a>
+      <nav aria-label="Pages">
+        <a href="./" aria-current="page">Home</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+      <div class="theme">
+        <label for="theme">Theme</label>
+        <select id="theme">
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+          <option value="high-contrast">High contrast</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div>
+        <h1>Pasted</h1>
+        <p class="lead">A fast, private clipboard manager for macOS: everything you copy, on a visual shelf, ready to find and paste again. Your history stays on your Mac.</p>
+        <div class="actions">
+          <a class="button" href="https://github.com/houseofmackee/pasted/releases/latest">Download Pasted</a>
+          <a class="button secondary" href="https://github.com/houseofmackee/pasted">Source code on GitHub</a>
+        </div>
+        <p class="note">Free and open source. For Macs with Apple silicon, macOS 14 or later. Or install it with Homebrew: <code>brew install --cask houseofmackee/tap/pasted</code></p>
+      </div>
+      <img class="icon" src="icon-256.png" width="256" height="256" alt="The Pasted app icon">
+    </section>
+
+    <figure class="shot wide">
+      <img src="screens/shelf.webp" width="1800" height="347" alt="The shelf: recent copies as cards (a link with its preview, an email, code, a color, and a note), with the Clipboard, Work, and Links tabs and a search field">
+    </figure>
+
+    <section class="cards" aria-label="What Pasted does">
+      <div class="card">
+        <h3>Every copy, kept</h3>
+        <p>Text, rich text, links, images, files, colors, and code, each on its own card with the app it came from. Press &#8679;&#8984;V, pick one, and press Return to paste it.</p>
+      </div>
+      <div class="card">
+        <h3>Found in a moment</h3>
+        <p>Search as you type, even with typos. Narrow it down with filters like <code>type:link</code> or <code>app:safari</code>. The text inside screenshots and the titles of links are searchable too.</p>
+      </div>
+      <div class="card">
+        <h3>Private by design</h3>
+        <p>No accounts and no tracking. Passwords and secrets are skipped, the shelf hides from screen sharing, and your history can be encrypted.</p>
+      </div>
+    </section>
+
+    <section class="tour" aria-labelledby="tour">
+      <h2 id="tour">A closer look</h2>
+      <div class="row full">
+        <div class="text">
+          <h3>Pinboards and smart pinboards</h3>
+          <p>Pin what you paste again and again to colored pinboards, with snippet placeholders such as today&#8217;s date. A smart pinboard is a saved search, like every link you copied, that keeps itself up to date.</p>
+        </div>
+        <figure class="shot">
+          <img src="screens/shelf-smart-dark.webp" width="1800" height="347" loading="lazy" alt="The shelf in dark mode, showing the Links smart pinboard: link cards with page titles and preview images">
+        </figure>
+      </div>
+      <div class="row">
+        <div class="text">
+          <h3>Paste it the way you need it</h3>
+          <p>Paste as plain text, change the case, sort lines, tidy JSON, or turn Markdown into formatted text. Pasted can also trim spaces and remove tracking parameters from links, so links you copy paste clean everywhere.</p>
+        </div>
+        <figure class="shot">
+          <img src="screens/settings-pasting.webp" width="1000" height="1019" loading="lazy" alt="The Pasting settings: paste directly into the active app, plain text by default, automatic cleanup of spaces and link tracking parameters, snippet placeholders, and the Paste Stack order">
+        </figure>
+      </div>
+      <div class="row">
+        <div class="text">
+          <h3>Your secrets stay secret</h3>
+          <p>Copies from password managers, and text that looks like a password, API key, or card number, are never saved, or kept hidden for a few minutes if you choose. Leave out whole apps, add your own patterns, and encrypt your history with a key in your Keychain.</p>
+        </div>
+        <figure class="shot">
+          <img src="screens/settings-privacy.webp" width="1000" height="1019" loading="lazy" alt="The Privacy settings: ignore password managers and secrets, hide Pasted while sharing the screen, apps to never save copies from, ignore patterns, and encryption">
+        </figure>
+      </div>
+      <div class="row">
+        <div class="text">
+          <h3>See how you copy</h3>
+          <p>Statistics show what you copy each day and hour, which apps you copy from, and what you paste most, for each of your Macs. A table view and Copy Data give the exact numbers.</p>
+        </div>
+        <figure class="shot">
+          <img src="screens/statistics.webp" width="1200" height="1320" loading="lazy" alt="The Statistics window: totals, items added per day, time of day, types, apps copied from, most pasted items, and devices">
+        </figure>
+      </div>
+      <div class="row">
+        <div class="text">
+          <h3>Ask your AI about your clipboard</h3>
+          <p>If you turn it on, AI apps such as Claude and Cursor can search and read your clipboard through a local MCP server. You choose which item types and pinboards they see, they can never change anything, and every request is logged.</p>
+        </div>
+        <figure class="shot">
+          <img src="screens/settings-ai.webp" width="1000" height="1019" loading="lazy" alt="The AI settings: access off by default, which item types and pinboards are shared, the most results per request, and buttons to set up Claude Code and Claude Desktop">
+        </figure>
+      </div>
+    </section>
+
+    <section class="panel prose" aria-labelledby="more">
+      <h2 id="more">Moving from Paste, and more</h2>
+      <p>Pasted can import your history, pinboards, and shortcuts from Paste. A Paste Stack (&#8679;&#8984;C) pastes several items in order, rules expire or pin new copies automatically, and the <code>pasted</code> command line tool searches and adds items from scripts. Pasted updates itself, is signed and notarized by Apple, and works with VoiceOver, Reduce Motion, and Increase Contrast.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="bar">
+      <span>Pasted by houseofmackee</span>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="terms.html">Terms of use</a>
+      <a href="https://github.com/houseofmackee/pasted/issues">Support</a>
+      <a href="https://github.com/houseofmackee/pasted#license">License (MIT or Apache 2.0)</a>
+      <p class="notice">Pasted is an independent project. It is not affiliated with, endorsed by, or connected to Paste or its developers.</p>
+    </div>
+  </footer>
+</body>
+</html>

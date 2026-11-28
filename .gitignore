@@ -1,3 +1,6 @@
 /target
 /dist
 .DS_Store
+
+# Browser test screenshots (Playwright)
+.playwright-mcp/

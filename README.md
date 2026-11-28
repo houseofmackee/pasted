@@ -309,6 +309,29 @@ The pasteboard tests use private, uniquely named pasteboards and never touch you
 
 GitHub Actions runs `cargo fmt --check`, `cargo clippy -D warnings` (debug and release), `cargo test`, a bundle build and `cargo deny check` (see `deny.toml`) on every push to master and every pull request.
 
+### Website
+
+The website, [app.mmg-staging.com/pasted](https://app.mmg-staging.com/pasted/),
+is in [`site/pasted`](site/pasted): plain HTML, CSS, and a small theme script,
+with no build step and nothing to install. It follows the shared web design
+system (light, dark, and high-contrast themes), and its screenshots are WebP
+copies of `docs/screenshots`, made with demo data by
+`scripts/readme_screenshots.sh`. To try it, serve the folder, for example
+with `python3 -m http.server --directory site/pasted`, and open it in a
+browser. Nothing in CI publishes it. To update the live site, use the
+[forkz](https://github.com/houseofmackee/forkz) command line tool (0.25 or
+later) with the saved "mmg-staging.com" site, from the repository root:
+
+```sh
+forkz sync --dry-run site/pasted mmg-staging.com:app/pasted  # preview
+forkz sync site/pasted mmg-staging.com:app/pasted            # upload
+```
+
+Sync copies new and changed files (by size and date) to the server and
+deletes nothing; add `--delete`, after a dry run with it, to also remove
+files that are gone locally. The password comes from the Keychain. A
+nonzero exit or a "Failed:" line means something didn't upload.
+
 ### Releasing
 
 Releases are built and published by GitHub Actions, not from a local machine. Move the Unreleased notes in [CHANGELOG.md](CHANGELOG.md) into a section for the new version (it becomes the text of the update window and the GitHub release), bump the version in `Cargo.toml` (and `CFBundleVersion` in `macos/Info.plist`), commit, then push a matching tag:

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy policy: Pasted</title>
+  <meta name="description" content="How Pasted, a clipboard manager for macOS, handles your data: your clipboard history stays on your Mac.">
+  <script src="theme.js"></script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+  <header>
+    <div class="bar">
+      <a class="brand" href="./"><img src="favicon.svg" alt=""><span>Pasted</span></a>
+      <nav aria-label="Pages">
+        <a href="./">Home</a>
+        <a href="privacy.html" aria-current="page">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+      <div class="theme">
+        <label for="theme">Theme</label>
+        <select id="theme">
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+          <option value="high-contrast">High contrast</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="prose">
+    <h1>Privacy policy</h1>
+    <p class="updated">Last updated November 28, 2026</p>
+
+    <p>Pasted is a clipboard manager for macOS. What you copy can be private, so Pasted keeps your clipboard history on your Mac and nowhere else. Pasted has no servers, no accounts, no analytics, no crash reporting, and no advertising, and the developer of Pasted never receives your clipboard history or anything else from your Mac.</p>
+
+    <h2>What Pasted keeps on your Mac</h2>
+    <ul>
+      <li><strong>Clipboard history:</strong> what you copy (text, links, images, files, and the formats apps provide with them), the app it came from, your Mac&#8217;s name, and when it was copied and pasted. It is kept in <code>~/Library/Application Support/Pasted</code>, in a database and a folder of larger items.</li>
+      <li><strong>How long:</strong> history is kept for one month by default; choose a day, a week, a year, or forever in Settings &gt; General. Pinned items stay until you remove them. Clear the last 15 minutes, hour, or day, or all history, from the menu bar icon&#8217;s Clear History menu or in Settings &gt; Data.</li>
+      <li><strong>What is never saved:</strong> by default, copies that password managers mark as private, and text that looks like a password, API key, private key, token, or card number. Copies from apps you exclude, and text matching your own ignore patterns, are never saved either.</li>
+      <li><strong>Sensitive items, if you choose:</strong> you can have those items kept for 1 minute to 1 hour instead, so you can paste a one-time code again. They are hidden on their cards, never exported, shared with AI apps, or used for link previews, and deleted at their deadline.</li>
+      <li><strong>Found text and previews:</strong> the text in copied images is read on your Mac with Apple&#8217;s Vision framework, and previews of copied files are made on your Mac with Quick Look. Both are kept with your history so you can search them.</li>
+      <li><strong>Settings:</strong> in <code>settings.toml</code> in the same folder, and a few update preferences in macOS&#8217;s preferences for Pasted.</li>
+      <li><strong>Encryption, if you turn it on:</strong> the history database and stored files are encrypted with a key kept in your login Keychain. Exports you make are not encrypted.</li>
+    </ul>
+
+    <h2>What Pasted sends, and where</h2>
+    <ul>
+      <li><strong>Link previews:</strong> when you copy a link, Pasted fetches that page to show its title, image, and icon, as your browser would. The site sees your Mac&#8217;s IP address and the request. Only public web addresses are fetched, never local or private network ones, and never sensitive items. You can turn this off in Settings &gt; General.</li>
+      <li><strong>Update checks:</strong> if you allow it, Pasted checks GitHub for new versions. This fetches a list of releases and sends nothing about your Mac or your history; GitHub sees your Mac&#8217;s IP address, as with any download. You can turn this off in Settings &gt; General.</li>
+      <li><strong>AI apps, only if you turn it on:</strong> access for AI apps is off by default. If you turn it on and set up an AI app such as Claude or Cursor, that app can search and read the items you allow (by type and pinboard) through Pasted&#8217;s local server. Pasted itself sends nothing over the network for this, but what the AI app reads may be sent to its provider under that provider&#8217;s privacy policy. Images, files, and sensitive items are never shared, and every request is logged in <code>mcp.log</code> in the data folder.</li>
+    </ul>
+    <p>Pasted sends nothing else. There is no tracking and no data collection of any kind.</p>
+
+    <h2>macOS permissions</h2>
+    <ul>
+      <li><strong>Accessibility:</strong> lets Pasted press &#8984;V in the app you were using when you choose an item, and notice when you press &#8984;V yourself, to play the paste sound and to move the Paste Stack on. Pasted only looks for &#8984;V; it does not record what you type.</li>
+    </ul>
+    <p>Pasted reads the clipboard the way every app can, and asks for nothing else.</p>
+
+    <h2>Importing from Paste</h2>
+    <p>If you import from Paste, Pasted reads a copy of Paste&#8217;s database on your Mac. Nothing is sent anywhere, and Paste&#8217;s own files are not changed.</p>
+
+    <h2>Removing your data</h2>
+    <ul>
+      <li>To remove all history, choose Clear History in Settings &gt; Data.</li>
+      <li>To remove everything Pasted keeps, quit it and delete the app and the <code>~/Library/Application Support/Pasted</code> folder. If you turned on encryption, also delete the <code>io.github.houseofmackee.pasted</code> item in the Keychain Access app. With Homebrew, <code>brew uninstall --zap --cask pasted</code> removes the app, that folder, and its preferences and caches, but not the Keychain item.</li>
+      <li>Exports and backups you made stay where you saved them.</li>
+    </ul>
+    <p>Because the developer of Pasted never receives your data, there is nothing to delete on their side.</p>
+
+    <h2>Children</h2>
+    <p>Pasted is a general-purpose tool and does not knowingly collect any information from anyone, including children.</p>
+
+    <h2>Changes</h2>
+    <p>If this policy changes, the new version will be posted on this page with a new date. The history of changes is public in Pasted&#8217;s <a href="https://github.com/houseofmackee/pasted">source code repository</a>.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about privacy in Pasted are welcome as an <a href="https://github.com/houseofmackee/pasted/issues">issue on GitHub</a>.</p>
+  </main>
+
+  <footer>
+    <div class="bar">
+      <span>Pasted by houseofmackee</span>
+      <a href="./">Home</a>
+      <a href="terms.html">Terms of use</a>
+      <a href="https://github.com/houseofmackee/pasted/issues">Support</a>
+      <a href="https://github.com/houseofmackee/pasted#license">License (MIT or Apache 2.0)</a>
+      <p class="notice">Pasted is an independent project. It is not affiliated with, endorsed by, or connected to Paste or its developers.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -147,6 +147,13 @@ sleep 2
 "$TOOLS/ax" "$PID" tab "Privacy"
 sleep 1
 capture "$(window "Pasted Settings")" "$OUT/settings-privacy.png" 1000
+# Also used by the website (site/pasted).
+"$TOOLS/ax" "$PID" tab "Pasting"
+sleep 1
+capture "$(window "Pasted Settings")" "$OUT/settings-pasting.png" 1000
+"$TOOLS/ax" "$PID" tab "AI"
+sleep 1
+capture "$(window "Pasted Settings")" "$OUT/settings-ai.png" 1000
 stop
 
 cat > "$HOME_DIR/settings.toml" <<EOF
