@@ -105,7 +105,9 @@ SPARKLE_SHA256=c2bf58aa8387266ac179357b1415d6f2635f044da8be41042af32425dae6da0c
 
 sparkle_dir() {
     dir="target/sparkle/$SPARKLE_VERSION"
-    if [ ! -d "$dir/Sparkle.framework" ]; then
+    # CI's target/ cache can come back without some of these, so check each.
+    if [ ! -d "$dir/Sparkle.framework" ] || [ ! -f "$dir/LICENSE" ] || [ ! -x "$dir/bin/sign_update" ]; then
+        rm -rf "$dir"
         mkdir -p target/sparkle
         archive="target/sparkle/Sparkle-$SPARKLE_VERSION.tar.xz"
         curl -sSfL -o "$archive" \
